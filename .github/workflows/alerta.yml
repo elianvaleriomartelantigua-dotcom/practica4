@@ -1,0 +1,24 @@
+name: Alerta NTFY
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  notificacion:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Descargar repositorio
+        uses: actions/checkout@v4
+
+      - name: Ejecutar programa
+        run: node index.js
+
+      - name: Enviar notificación a ntfy
+        run: |
+          curl -H "Title: GitHub Actions" \
+               -H "Priority: default" \
+               -d "Se ha realizado un push al repositorio en la rama main" \
+               https://ntfy.sh/devops-itla
